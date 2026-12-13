@@ -178,9 +178,36 @@
     font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em}
   footer .dot{color:var(--cyan)}
 
+  /* ---------- PayNow QR modal ---------- */
+  .modal-backdrop{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+    padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background:rgba(2,5,8,.78);backdrop-filter:blur(6px)}
+  .modal-backdrop.open{display:flex}
+  .modal{position:relative;width:min(420px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;
+    background:linear-gradient(180deg,#0d1b24,#07121a);border:1px solid rgba(230,60,160,.4);
+    border-radius:24px;padding:26px 24px 24px;text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(176,30,125,.22)}
+  .modal h2{margin:0;font-size:1.55rem;font-weight:800;letter-spacing:-.025em}
+  .modal .qr-box{background:#fff;border-radius:16px;padding:12px;margin:20px auto 16px;
+    width:min(300px,78vw);aspect-ratio:1}
+  .modal .qr-box svg{display:block;width:100%;height:100%}
+  .modal .paynow-number{font-family:"IBM Plex Mono",monospace;font-size:1.12rem;font-weight:500;
+    letter-spacing:.08em;margin:0;color:#ffc4e2}
+  .modal .paynow-note{color:var(--muted);line-height:1.55;font-size:.94rem;margin:10px auto 0;max-width:34ch}
+  .modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .modal-actions .btn{justify-content:center;width:100%}
+  .btn-paynow{background:linear-gradient(180deg,#d62b96,#a1166f);color:#fff;
+    box-shadow:0 10px 30px rgba(176,30,125,.4)}
+  .btn-paynow:hover{box-shadow:0 12px 38px rgba(176,30,125,.55)}
+  .modal-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;
+    display:grid;place-items:center;font-size:1.3rem;line-height:1;color:var(--muted);
+    border:1px solid var(--line);background:rgba(8,16,22,.6)}
+  .modal-close:hover{color:var(--ink);border-color:rgba(230,60,160,.6)}
+  body.modal-open{overflow:hidden}
+
   /* ---------- toast ---------- */
   .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translate(-50%,16px);z-index:20;max-width:min(92vw,440px);
+    transform:translate(-50%,16px);z-index:60;max-width:min(92vw,440px);
     background:rgba(8,20,26,.94);border:1px solid rgba(200,241,105,.45);border-radius:14px;
     padding:14px 18px;font-size:.92rem;line-height:1.45;opacity:0;pointer-events:none;
     transition:opacity .25s,transform .25s;box-shadow:0 18px 44px rgba(0,0,0,.55);text-align:center}
@@ -236,7 +263,7 @@
         <p class="credentials">SAP Certified Associate PM <span class="sep">·</span> SAP Activate <span class="sep">·</span> SAP Certified Specialist SAP S/4HANA Cloud Private</p>
         <p class="alma">Mapúa University · Singapore</p>
         <p class="say-hi">Tap a sphere<br>to <em>say hi.</em></p>
-        <p class="hero-note">WhatsApp, Viber, email, LinkedIn, Instagram, Facebook and TikTok to say hi — plus PayNow on the same number. Pick whichever you use most.</p>
+        <p class="hero-note">WhatsApp, Viber, email, LinkedIn, Instagram, Facebook and TikTok to say hi — plus a PayNow QR on the same number. Pick whichever you use most.</p>
         <div class="hero-actions">
           <a class="btn btn-wa" href="https://wa.me/6582234598" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Joey Capili at +65 8223 4598">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.5 9.5 0 1 0 12 2.5Zm0 17.3a7.8 7.8 0 0 1-4-1.1l-.3-.2-3 .8.8-2.9-.2-.3a7.9 7.9 0 1 1 6.7 3.7Zm4.3-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.4 6.4 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11 11 0 0 0 4.3 3.8c1.6.8 2.2.9 3 .7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.1-.2-.2-.4-.3Z"/></svg>
@@ -313,9 +340,9 @@
           <span class="tag">Viber</span>
         </a>
 
-        <button class="sphere" type="button" data-copy-paynow
+        <button class="sphere" type="button" data-paynow-open aria-haspopup="dialog"
           style="left:78%;top:52%;--s:126px;--core:#b01e7d;--edge:#3d0a2e;--glow:rgba(176,30,125,.48);--dur:6.5s;--delay:.45s"
-          aria-label="PayNow Joey Capili at +65 8223 4598 — tap to copy the number">
+          aria-label="PayNow Joey Capili at +65 8223 4598 — tap to show the QR code">
           <span class="orb"></span><span class="ring"></span>
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="16" font-weight="800">$</text></svg>
           <span class="tag paynow-tag">PayNow</span>
@@ -428,16 +455,16 @@
             <span class="pill">Chat</span>
           </a>
 
-          <button class="card wide live" type="button" data-copy-paynow aria-label="PayNow Joey Capili at +65 8223 4598 — tap to copy the number">
+          <button class="card wide live" type="button" data-paynow-open aria-haspopup="dialog" aria-label="PayNow Joey Capili at +65 8223 4598 — tap to show the QR code">
             <span class="chip" style="background:var(--paynow)">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="16" font-weight="800">$</text></svg>
             </span>
             <span>
               <strong>PayNow</strong>
-              <span class="handle">+65 8223 4598 — tap to copy</span>
+              <span class="handle">+65 8223 4598 — tap for QR code</span>
             </span>
             <span class="spacer"></span>
-            <span class="pill">Copy</span>
+            <span class="pill">QR code</span>
           </button>
         </div>
       </div>
@@ -445,6 +472,26 @@
   </main>
 
   <footer>© Joey Capili PMP, SCM <span class="dot">·</span> Strada · Singapore</footer>
+</div>
+
+<div class="modal-backdrop" id="paynow-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="paynow-title">
+    <button class="modal-close" type="button" id="paynow-close" aria-label="Close PayNow QR code">&times;</button>
+    <h2 id="paynow-title">PayNow Joey Capili</h2>
+    <div class="qr-box" id="paynow-qr" role="img" aria-label="PayNow QR code for Joey Capili, +65 8223 4598"></div>
+    <p class="paynow-number">+65 8223 4598</p>
+    <p class="paynow-note">Scan with your banking app, or download the QR and upload it in your banking app. Enter any amount.</p>
+    <div class="modal-actions">
+      <button class="btn btn-paynow" type="button" id="paynow-download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Download QR code
+      </button>
+      <button class="btn btn-ghost" type="button" id="paynow-copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy number
+      </button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -473,9 +520,58 @@
     }
   });
 
-  /* PayNow: no public tap-to-pay link exists, so copy the registered
-     mobile number for pasting into a banking app. */
+  /* PayNow QR: SGQR/EMV payload for mobile proxy +6582234598, name
+     JOEY CAPILI, open amount (payer enters it in their banking app).
+     The module grid below was generated from that payload at build
+     time and decode-verified back to it; no QR service is called. */
   var PAYNOW = "82234598";
+  var PAYNOW_QR_ROWS = [
+    "111111101101111101000000110010101000101111111",
+    "100000101111001101101100001110111101001000001",
+    "101110100111001101010010010100001001001011101",
+    "101110101100001110110010100101000001101011101",
+    "101110100000000000111111101001001111101011101",
+    "100000100001111111111000110011110100001000001",
+    "111111101010101010101010101010101010101111111",
+    "000000001101100111111000100110010000100000000",
+    "101101110001111101101111100011010011101001011",
+    "010111000011001100111101110100111100100100111",
+    "111101101111011100011101011000111110010001001",
+    "000100000101010101110111010011001111010000010",
+    "011001100001111000110000111100100111001001000",
+    "110010000011101100101111001101000001001010010",
+    "110111110010000010010001001111110101101101010",
+    "011000000101010110110011010100111110010010100",
+    "001011111010100011001001011100101000110000101",
+    "010110010001111001101011100000011010010100101",
+    "001000110011100001111000110111000011111101100",
+    "111100000011000111101100010110010001011110001",
+    "111011111101101110011111111010010000111111010",
+    "001010001100101111001000111100111001100010111",
+    "110110101011000011011010101010101010101011001",
+    "000110001101110101011000110100110010100010000",
+    "111111111011101110101111111101110110111111000",
+    "011101001000011000000101011001010001010001010",
+    "101010111101101110010011010011110100100011010",
+    "001111011001011001011111100010111001101100111",
+    "111101110010100110111001101001001101001110110",
+    "011110011101100011111101110010011011000010001",
+    "000111110001001100110100111001000010100111000",
+    "111010010010111011110000100001110000010001001",
+    "010000110111011110100110100110010010110001110",
+    "000100011010101101001101000000110100110000111",
+    "000010101111100010100001000000101111101100101",
+    "011110010100111001010111010101001111001001010",
+    "100110110000011110111111110101100000111110000",
+    "000000001111110111011000101101000001100011010",
+    "111111101110001101101010100001100100101010010",
+    "100000101100011000001000110010110100100010100",
+    "101110100100010011001111110000011101111110101",
+    "101110101101110100110010010010011011110100011",
+    "101110101010111101000000101101000011100100110",
+    "100000100101100100001010101110010010001001001",
+    "111111101000011001000110000010110010001011100"
+  ];
   function copyPayNow(){
     function done(){
       showToast("PayNow number copied — <b>8223 4598</b><br>Paste it into your banking app to pay Joey.");
@@ -500,9 +596,131 @@
       fallback();
     }
   }
-  document.querySelectorAll("[data-copy-paynow]").forEach(function(el){
-    el.addEventListener("click", copyPayNow);
+  /* Render the QR as inline SVG: black modules on white, 4-module
+     quiet zone, nothing overlaid on the code. */
+  var QUIET = 4;
+  function qrPathData(){
+    var d = "";
+    PAYNOW_QR_ROWS.forEach(function(row, y){
+      var x = 0;
+      while (x < row.length) {
+        if (row.charAt(x) === "1") {
+          var start = x;
+          while (x < row.length && row.charAt(x) === "1") x++;
+          d += "M" + (start + QUIET) + " " + (y + QUIET) +
+               "h" + (x - start) + "v1h" + (start - x) + "z";
+        } else { x++; }
+      }
+    });
+    return d;
+  }
+  var qrBox = document.getElementById("paynow-qr");
+  if (qrBox) {
+    var size = PAYNOW_QR_ROWS.length + QUIET * 2;
+    qrBox.innerHTML =
+      '<svg viewBox="0 0 ' + size + " " + size + '" shape-rendering="crispEdges" aria-hidden="true">' +
+      '<rect width="' + size + '" height="' + size + '" fill="#ffffff"/>' +
+      '<path d="' + qrPathData() + '" fill="#000000"/></svg>';
+  }
+
+  /* Downloadable PNG: same modules, white background, quiet zone,
+     caption below the code (never over it). */
+  function downloadPayNowQr(){
+    var scale = 18;
+    var total = PAYNOW_QR_ROWS.length + QUIET * 2;
+    var qrPx = total * scale;
+    var W = 1080, top = 56, captionH = 240;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = top + qrPx + captionH;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) { showToast("PayNow Joey at <b>+65 8223 4598</b>"); return; }
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#000000";
+    var ox = Math.round((W - qrPx) / 2);
+    PAYNOW_QR_ROWS.forEach(function(row, y){
+      var x = 0;
+      while (x < row.length) {
+        if (row.charAt(x) === "1") {
+          var start = x;
+          while (x < row.length && row.charAt(x) === "1") x++;
+          ctx.fillRect(ox + (start + QUIET) * scale, top + (y + QUIET) * scale,
+                       (x - start) * scale, scale);
+        } else { x++; }
+      }
+    });
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    var caption = "PayNow \u00B7 Joey Capili \u00B7 +65 8223 4598";
+    var fontSize = 46;
+    ctx.font = "800 " + fontSize + "px Archivo, Arial, sans-serif";
+    while (ctx.measureText(caption).width > W - 96 && fontSize > 28) {
+      fontSize -= 2;
+      ctx.font = "800 " + fontSize + "px Archivo, Arial, sans-serif";
+    }
+    ctx.fillStyle = "#111111";
+    ctx.fillText(caption, W / 2, top + qrPx + 40);
+    ctx.font = "400 33px Archivo, Arial, sans-serif";
+    ctx.fillStyle = "#555555";
+    ctx.fillText("Scan with your banking app \u00B7 Enter any amount", W / 2, top + qrPx + 118);
+    function save(blob){
+      if (!blob) { showToast("PayNow Joey at <b>+65 8223 4598</b>"); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "joey-capili-paynow-qr.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+      showToast("QR code downloaded — <b>upload it in your banking app</b>");
+    }
+    if (canvas.toBlob) { canvas.toBlob(save, "image/png"); }
+    else {
+      var url2 = canvas.toDataURL("image/png");
+      var a2 = document.createElement("a");
+      a2.href = url2;
+      a2.download = "joey-capili-paynow-qr.png";
+      document.body.appendChild(a2);
+      a2.click();
+      a2.remove();
+    }
+  }
+
+  /* Modal open/close: sphere + card open it; close button, backdrop
+     and Escape dismiss it. */
+  var modal = document.getElementById("paynow-modal");
+  var lastFocused = null;
+  function openPayNow(trigger){
+    if (!modal) { copyPayNow(); return; }
+    lastFocused = trigger || document.activeElement;
+    modal.classList.add("open");
+    document.body.classList.add("modal-open");
+    var closeBtn = document.getElementById("paynow-close");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closePayNow(){
+    if (!modal) return;
+    modal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+  document.querySelectorAll("[data-paynow-open]").forEach(function(el){
+    el.addEventListener("click", function(){ openPayNow(el); });
   });
+  var paynowClose = document.getElementById("paynow-close");
+  if (paynowClose) paynowClose.addEventListener("click", closePayNow);
+  if (modal) modal.addEventListener("click", function(e){
+    if (e.target === modal) closePayNow();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && modal && modal.classList.contains("open")) closePayNow();
+  });
+  var paynowDownload = document.getElementById("paynow-download");
+  if (paynowDownload) paynowDownload.addEventListener("click", downloadPayNowQr);
+  var paynowCopy = document.getElementById("paynow-copy");
+  if (paynowCopy) paynowCopy.addEventListener("click", copyPayNow);
 
   /* Downloadable contact card (.vcf) built from the real details only. */
   function saveContact(){
