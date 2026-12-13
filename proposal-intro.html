@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Business proposal by Joey Capili — websites and digital business cards for Philippine businesses, with live samples.">
+<link rel="icon" href="data:,">
+<title>Introductory 25% Off — Joey Capili — Business Proposal for Philippine Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#123c2e; --green-2:#0b2c21; --green-3:#1a5741;
+  --cream:#f7f0df; --paper:#fffaf0; --paper-2:#f1e6cd;
+  --gold:#c49a3f; --gold-2:#e3c476; --ink:#1e2b25; --muted:#5d6a61;
+  --line:#ddd0b2; --card:#fffdf7; --shadow:0 18px 45px rgba(18,60,46,.14);
+  --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --green:#0e2f24; --green-2:#081f17; --green-3:#2a7a5c;
+    --cream:#12241d; --paper:#162b22; --paper-2:#1b352a;
+    --gold:#d4ab52; --gold-2:#e8cf8d; --ink:#f2ead6; --muted:#b9c4ba;
+    --line:#2d4a3c; --card:#183026; --shadow:0 18px 45px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+p{margin:0}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--cream) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:.01em}
+.brand-mark{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--green);color:var(--gold-2);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:19px;border:1px solid var(--gold)}
+.brand small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--paper-2)}
+.nav-cta{background:var(--green);color:#fff7e2!important}
+@media(max-width:680px){.nav-links a:not(.nav-cta){display:none}.brand small{display:none}}
+
+/* Hero */
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(196,154,63,.34),transparent 60%),linear-gradient(150deg,var(--green-3),var(--green) 55%,var(--green-2));color:#fbf3dd;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:auto -120px -190px auto;width:420px;height:420px;border:1px solid rgba(227,196,118,.35);border-radius:50%;box-shadow:0 0 0 42px rgba(227,196,118,.05),0 0 0 90px rgba(227,196,118,.04);pointer-events:none}
+.hero-in{padding:64px 0 58px;position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(42px,7vw,76px);font-weight:600;margin:18px 0 10px;max-width:12ch}
+.hero h1 em{color:var(--gold-2);font-weight:500}
+.hero-sub{font-size:clamp(17px,2.4vw,20px);color:#eadfc2;font-weight:600}
+.hero-copy{margin-top:20px;font-size:17px;color:#e6dcc0;max-width:62ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px;border:1px solid transparent;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:19px;height:19px;flex:0 0 19px}
+.btn-gold{background:var(--gold);color:#1d2b12}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-ghost{border-color:rgba(247,240,223,.55);color:#fbf3dd;background:rgba(255,255,255,.04)}
+.btn-green{background:var(--green);color:#fff7e2}
+.btn-outline{border-color:var(--line);background:var(--card);color:var(--ink)}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.hero-points li{font-size:13px;font-weight:700;border:1px solid rgba(227,196,118,.45);color:#f0e3bd;padding:7px 12px;border-radius:999px}
+
+/* Hero proposal card */
+.proposal-card{background:var(--paper);color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.30);border-top:5px solid var(--gold);transform:rotate(1.2deg)}
+.proposal-card .pc-label{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.proposal-card h2{font-size:30px;margin:8px 0 4px}
+.proposal-card .pc-for{color:var(--muted);font-weight:600;font-size:14px}
+.pc-rows{margin:20px 0 4px;border-top:1px solid var(--line)}
+.pc-row{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.pc-row span{color:var(--muted);font-weight:600}
+.pc-row strong{white-space:nowrap}
+.pc-note{font-size:13px;color:var(--muted);margin-top:14px}
+@media(max-width:880px){.hero-in{grid-template-columns:1fr;padding:48px 0 46px;gap:34px}.proposal-card{transform:none;max-width:520px}}
+
+/* Sections */
+section{padding:72px 0 8px}
+.sec-head{max-width:720px;margin-bottom:34px}
+.sec-kicker{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.sec-head h2{font-size:clamp(32px,5vw,48px);font-weight:600;margin:10px 0 12px}
+.sec-head p{color:var(--muted);font-size:16.5px}
+
+/* Packages */
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 27px;display:flex;flex-direction:column;box-shadow:0 8px 26px rgba(18,60,46,.06);position:relative}
+.pkg.featured{background:var(--green);color:#fbf3dd;border-color:var(--green);box-shadow:var(--shadow)}
+.pkg .tag{position:absolute;top:-14px;left:26px;background:var(--gold);color:#1d2b12;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+.pkg-num{font-family:"Playfair Display",serif;font-size:15px;color:var(--gold);font-weight:700;letter-spacing:.08em}
+.pkg h3{font-size:26px;margin:8px 0 14px;font-weight:600}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price strong{font-family:"Playfair Display",serif;font-size:42px;line-height:1}
+.price span{color:var(--muted);font-weight:600;font-size:14px}
+.pkg.featured .price span{color:#d9cba4}
+.pkg ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:11px;font-size:15px}
+.pkg li{display:flex;gap:10px;align-items:flex-start}
+.pkg li svg{width:18px;height:18px;flex:0 0 18px;margin-top:2px;color:var(--gold)}
+.pkg .btn{margin-top:auto;width:100%}
+.pkg.featured .btn{background:var(--gold);color:#1d2b12}
+.pkg .care{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center;font-weight:600}
+.pkg.featured .care{color:#d9cba4}
+@media(max-width:900px){.packages{grid-template-columns:1fr;max-width:560px}.pkg.featured{order:-1;margin-top:8px}}
+
+/* Samples */
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sample{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;box-shadow:0 8px 26px rgba(18,60,46,.06);transition:transform .15s ease,box-shadow .15s ease;min-height:44px}
+.sample:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.sample:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.browser{background:var(--paper-2);padding:12px 14px 0;border-bottom:1px solid var(--line)}
+.browser-bar{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.dot.r{background:#d96a5a}.dot.y{background:#e3c476}.dot.g{background:#3d8b66}
+.browser-url{margin-left:6px;overflow:hidden;text-overflow:ellipsis}
+.sample-visual{height:128px;display:grid;place-items:center;text-align:center;padding:18px;color:#fbf3dd}
+.sample-visual .sv-title{font-family:"Playfair Display",serif;font-size:27px;line-height:1.12}
+.sample-visual .sv-sub{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);margin-top:7px}
+.sv-card{background:linear-gradient(145deg,#1a5741,#0b2c21)}
+.sv-clinic{background:linear-gradient(145deg,#7a5a2e,#4c3a1c)}
+.sv-bake{background:linear-gradient(145deg,#5c2e35,#33191f)}
+.sample-body{padding:22px 23px 24px;display:flex;flex-direction:column;flex:1}
+.sample-kind{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.demo-badge{background:#f3e2c2;color:#7a5410;border:1px solid #e0c48a;padding:2px 9px;border-radius:999px;letter-spacing:.08em}
+@media(prefers-color-scheme:dark){.demo-badge{background:#3a2f16;color:#e8cf8d;border-color:#6b551f}}
+.sample-body h3{font-size:23px;margin:9px 0 8px;font-weight:600}
+.sample-body p{color:var(--muted);font-size:14.5px}
+.sample-open{margin-top:auto;padding-top:20px;font-weight:800;color:var(--green-3);display:flex;align-items:center;gap:8px;font-size:15px}
+.sample-open svg{width:17px;height:17px}
+@media(max-width:900px){.samples{grid-template-columns:1fr;max-width:560px}}
+
+/* Offer */
+.offer{margin-top:64px;background:linear-gradient(140deg,var(--green-3),var(--green-2));color:#fbf3dd;border-radius:26px;padding:42px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.offer::after{content:"₱";position:absolute;right:-10px;bottom:-72px;font-family:"Playfair Display",serif;font-size:230px;color:rgba(227,196,118,.12);line-height:1;pointer-events:none}
+.offer h2{font-size:clamp(30px,4.6vw,44px);font-weight:600;margin:10px 0 12px}
+.offer p{color:#e6dcc0;max-width:56ch}
+.offer-price{background:rgba(247,240,223,.08);border:1px solid rgba(227,196,118,.5);border-radius:20px;padding:26px;text-align:center;position:relative;z-index:1}
+.offer-price .was{text-decoration:line-through;color:#cbbd93;font-weight:700}
+.offer-price .now{font-family:"Playfair Display",serif;font-size:54px;line-height:1.05;color:var(--gold-2)}
+.offer-price .per{font-weight:700;color:#eadfc2;font-size:14px}
+.offer-price .btn{margin-top:18px;width:100%}
+@media(max-width:820px){.offer{grid-template-columns:1fr;padding:32px 26px}}
+
+/* Care + addons */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
+.panel h3{font-size:25px;font-weight:600;margin-bottom:8px}
+.panel>p{color:var(--muted);font-size:15px}
+.panel ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
+.panel li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.panel li span{color:var(--muted);font-weight:600}
+.panel li strong{white-space:nowrap}
+.care-price{font-family:"Playfair Display",serif;font-size:34px;margin:14px 0 2px}
+.care-price span{font-family:"Libre Franklin",sans-serif;font-size:14px;color:var(--muted);font-weight:700}
+@media(max-width:820px){.two-col{grid-template-columns:1fr}}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step-num{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--gold-2);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:21px;font-weight:700;margin-bottom:16px}
+.step h3{font-size:21px;font-weight:600;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+.steps-note{margin-top:18px;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-weight:600;font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{margin:64px 0 0;background:var(--green);color:#fbf3dd;border-radius:26px;padding:44px;box-shadow:var(--shadow)}
+.contact h2{font-size:clamp(30px,4.6vw,44px);font-weight:600;margin:10px 0 12px}
+.contact>p{color:#e6dcc0;max-width:60ch}
+.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;margin-top:32px}
+.contact h3{font-size:20px;margin-bottom:14px;color:var(--gold-2)}
+.contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.contact-btns .btn{min-height:54px}
+.btn-wa{background:#22a35a;color:#fff}
+.btn-wa:hover{background:#1c8c4c}
+.btn-viber{background:#6d4fc2;color:#fff}
+.btn-viber:hover{background:#5d41ad}
+.contact .btn-outline{background:rgba(247,240,223,.07);border-color:rgba(247,240,223,.4);color:#fbf3dd}
+.ph-box{border:1px solid rgba(227,196,118,.45);border-radius:18px;padding:22px;background:rgba(247,240,223,.05)}
+.ph-box p{color:#e6dcc0;font-size:14.5px;margin-bottom:16px}
+.ph-box .contact-btns{grid-template-columns:1fr}
+@media(max-width:820px){.contact{padding:32px 24px}.contact-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.contact-btns{grid-template-columns:1fr}}
+
+footer{padding:38px 0 10px;text-align:center;color:var(--muted);font-size:14px}
+footer strong{color:var(--ink)}
+footer a{font-weight:700;text-decoration:none;padding:6px 2px;display:inline-block;min-height:32px}
+
+/* Sticky mobile bar */
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:color-mix(in srgb,var(--cream) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.sticky-bar .btn{flex:1;min-height:50px}
+@media(max-width:820px){.sticky-bar{display:flex}}
+@media(min-width:821px){body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.sample{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Joey Capili business proposal, back to top">
+      <span class="brand-mark" aria-hidden="true">J</span>
+      <span>Joey Capili<small>Websites · Digital Cards</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Proposal sections">
+      <a href="#packages">Packages</a>
+      <a href="#samples">Live samples</a>
+      <a href="#how">How it works</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Business Proposal</p>
+        <h1>Websites &amp; digital business cards, <em>built to be tapped.</em></h1>
+        <p class="hero-sub">For Philippine Businesses · Joey Capili</p>
+        <p class="hero-copy">Good day! I&rsquo;m Joey Capili. I help Philippine small businesses get a professional website and digital business card, so customers can easily see your products and services, and message you directly on Viber, Messenger or WhatsApp to book or order — no app, no sign-up for your customers.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://wa.me/6582234598?text=Hello%20Joey%2C%20I%27m%20interested%20in%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            Message Joey on WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#samples">View live samples ↓</a>
+        </div>
+        <ul class="hero-points">
+          <li>Viber · Messenger · WhatsApp</li>
+          <li>GCash / Maya payment</li>
+          <li>QR card included</li>
+        </ul>
+      </div>
+
+      <aside class="proposal-card" aria-label="Proposal summary">
+        <p class="pc-label">Proposal summary</p>
+        <h2>Joey Capili</h2>
+        <p class="pc-for">Websites &amp; digital business cards for Philippine businesses</p>
+        <div class="pc-rows">
+          <div class="pc-row"><span>Digital business card</span><strong><s style="opacity:.55">₱7,500</s> ₱5,625</strong></div>
+          <div class="pc-row"><span>Starter business website</span><strong><s style="opacity:.55">₱29,000</s> ₱21,750</strong></div>
+          <div class="pc-row"><span>Ordering website</span><strong><s style="opacity:.55">₱49,000</s> ₱36,750</strong></div>
+          <div class="pc-row"><span>Introductory discount</span><strong>25% OFF</strong></div>
+        </div>
+        <p class="pc-note">50% to start via GCash/Maya · 50% when your site goes live · Two rounds of revisions included.</p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Packages -->
+  <section id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">What I offer</p>
+        <h2>Three packages, one goal: more customers messaging you</h2>
+        <p>Pick the level that fits your business today. Every package is built around tap-to-message booking and ordering — the way Filipino customers already buy.</p>
+      </div>
+
+      <div class="packages">
+        <article class="pkg">
+          <p class="pkg-num">01</p>
+          <h3>Digital Business Card</h3>
+          <p class="price"><s style="opacity:.55;font-size:.65em">₱7,500</s> <strong>₱5,625</strong><span>setup · 25% off intro</span></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your photo and business details</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tap-to-connect links</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Viber / Messenger buttons</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>GCash QR for payments</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Printable QR card</li>
+          </ul>
+          <a class="btn btn-green" href="https://wa.me/6582234598?text=Hello%20Joey%2C%20I%27m%20interested%20in%20the%20Digital%20Business%20Card%20package%20(%E2%82%B17%2C500)%20for%20my%20business." target="_blank" rel="noopener">Ask about this package</a>
+          <p class="care">Care plan ₱499/month</p>
+        </article>
+
+        <article class="pkg featured">
+          <p class="tag">Most Popular</p>
+          <p class="pkg-num">02</p>
+          <h3>Starter Business Website</h3>
+          <p class="price"><s style="opacity:.55;font-size:.65em">₱29,000</s> <strong>₱21,750</strong><span>setup · 25% off intro</span></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Services and photo sections</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Location with Google Maps</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Viber / Messenger booking</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>FAQ section for common questions</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mobile-first, shareable link</li>
+          </ul>
+          <a class="btn" href="https://wa.me/6582234598?text=Hello%20Joey%2C%20I%27m%20interested%20in%20the%20Starter%20Business%20Website%20package%20for%20my%20business." target="_blank" rel="noopener">Ask about this package</a>
+          <p class="care">Introductory offer: 25% off — limited slots</p>
+        </article>
+
+        <article class="pkg">
+          <p class="pkg-num">03</p>
+          <h3>Ordering Website</h3>
+          <p class="price"><s style="opacity:.55;font-size:.65em">₱49,000</s> <strong>₱36,750</strong><span>setup · 25% off intro</span></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Menu with photos and prices</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cart for easy ordering</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nearest-branch selection</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Curated Viber / WhatsApp order summary</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Built for food and retail shops</li>
+          </ul>
+          <a class="btn btn-green" href="https://wa.me/6582234598?text=Hello%20Joey%2C%20I%27m%20interested%20in%20the%20Ordering%20Website%20package%20(%E2%82%B149%2C000)%20for%20my%20business." target="_blank" rel="noopener">Ask about this package</a>
+          <p class="care">Care plan ₱1,499–₱2,999/month</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live samples -->
+  <section id="samples">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Live samples</p>
+        <h2>Tap a sample — these are real, working sites</h2>
+        <p>Each card opens the live site in a new tab. Try the buttons, the booking form, and the cart — exactly what your customers would experience.</p>
+      </div>
+
+      <div class="samples">
+        <a class="sample" href="https://joey-capili-card.vercel.app" target="_blank" rel="noopener" aria-label="Open Joey Capili digital business card sample in a new tab">
+          <div class="browser" aria-hidden="true">
+            <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="browser-url">joey-capili-card.vercel.app</span></div>
+          </div>
+          <div class="sample-visual sv-card" aria-hidden="true">
+            <div><div class="sv-title">Joey Capili</div><div class="sv-sub">Digital Business Card</div></div>
+          </div>
+          <div class="sample-body">
+            <p class="sample-kind">Digital business card</p>
+            <h3>My own digital card</h3>
+            <p>Photo, tap-to-connect links, WhatsApp/Viber, email and a payment QR — one link you can share anywhere, plus a QR card for print.</p>
+            <span class="sample-open">Open live sample <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </div>
+        </a>
+
+        <a class="sample" href="https://francisco-smile-design.vercel.app" target="_blank" rel="noopener" aria-label="Open Francisco Smile Design clinic website sample in a new tab">
+          <div class="browser" aria-hidden="true">
+            <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="browser-url">francisco-smile-design.vercel.app</span></div>
+          </div>
+          <div class="sample-visual sv-clinic" aria-hidden="true">
+            <div><div class="sv-title">Francisco Smile Design</div><div class="sv-sub">Modern Dentistry</div></div>
+          </div>
+          <div class="sample-body">
+            <p class="sample-kind">Clinic website · Online booking</p>
+            <h3>Francisco Smile Design</h3>
+            <p>A dental clinic site with services, two branch locations, and a booking form that sends a ready-made appointment summary via WhatsApp or Viber.</p>
+            <span class="sample-open">Open live sample <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </div>
+        </a>
+
+        <a class="sample" href="https://contis-bake-shop.vercel.app" target="_blank" rel="noopener" aria-label="Open Conti's bakeshop ordering demo in a new tab">
+          <div class="browser" aria-hidden="true">
+            <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="browser-url">contis-bake-shop.vercel.app</span></div>
+          </div>
+          <div class="sample-visual sv-bake" aria-hidden="true">
+            <div><div class="sv-title">Conti&rsquo;s Bake Shop</div><div class="sv-sub">Ordering Demo</div></div>
+          </div>
+          <div class="sample-body">
+            <p class="sample-kind">Bakeshop ordering <span class="demo-badge">Demo</span></p>
+            <h3>Bakeshop ordering demo</h3>
+            <p>Menu with photos and prices, a cart, nearest-branch selection, and a curated WhatsApp order summary. Demo concept only — not affiliated with Conti&rsquo;s.</p>
+            <span class="sample-open">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Founding offer -->
+      <div class="offer">
+        <div>
+          <p class="eyebrow">Introductory offer — 25% off</p>
+          <h2>First 3 starter websites at the intro price</h2>
+          <p>For a limited introductory period, all packages are 25% off: digital card ₱5,625 (was ₱7,500), starter website ₱21,750 (was ₱29,000), ordering website ₱36,750 (was ₱49,000). In exchange, I'd appreciate a testimonial and a referral once your site is live. After the introductory period, regular prices apply.</p>
+        </div>
+        <div class="offer-price">
+          <p class="was">₱29,000</p>
+          <p class="now">₱21,750</p>
+          <p class="per">Starter website · first 3 clients only</p>
+          <a class="btn btn-gold" href="https://wa.me/6582234598?text=Hello%20Joey%2C%20I%27d%20like%20to%20ask%20about%20the%20introductory%2025%25%20off%20starter%20website%20offer%20(%E2%82%B121%2C750)%20for%20my%20business." target="_blank" rel="noopener">Claim the 25% intro offer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Care + add-ons -->
+  <section id="care">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">After launch</p>
+        <h2>Care plan &amp; add-ons</h2>
+        <p>Your site stays online, backed up, and up to date — you focus on running the business.</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Care plan</h3>
+          <p class="care-price">₱1,499–₱2,999 <span>/ month</span></p>
+          <p>Digital card care is ₱499/month. Pay yearly and get 2 months free.</p>
+          <ul>
+            <li><span>Hosting</span><strong>Included</strong></li>
+            <li><span>Domain renewal</span><strong>Included</strong></li>
+            <li><span>Backups</span><strong>Included</strong></li>
+            <li><span>Small edits</span><strong>Included</strong></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Add-ons</h3>
+          <p>Optional extras, added only if your business needs them.</p>
+          <ul>
+            <li><span>Extra page</span><strong>₱4,500</strong></li>
+            <li><span>Copywriting</span><strong>₱6,000</strong></li>
+            <li><span>Google Business Profile setup</span><strong>₱4,500</strong></li>
+            <li><span>QR stand / counter QR card</span><strong>₱2,500</strong></li>
+            <li><span>Rush delivery (48 hours)</span><strong>+30%</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">How it works</p>
+        <h2>From your photos to a live site in three steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num" aria-hidden="true">1</div>
+          <h3>Send your materials</h3>
+          <p>Send your photo, logo, services or menu, and contact details — whatever you already have on your phone is a good start.</p>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">2</div>
+          <h3>Review the live preview</h3>
+          <p>I build your site and send you a live preview link. Tap through it like a customer would, then tell me what to adjust.</p>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">3</div>
+          <h3>Go live</h3>
+          <p>50% to start via GCash/Maya, and the remaining 50% only when your site goes live. Two rounds of revisions are included.</p>
+        </div>
+      </div>
+      <p class="steps-note">Payment: 50% downpayment via GCash or Maya to start · 50% on launch · Two rounds of revisions included in every package.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="padding-bottom:8px">
+    <div class="wrap">
+      <div class="contact">
+        <p class="eyebrow">Let&rsquo;s talk</p>
+        <h2>Ready for your business to be one tap away?</h2>
+        <p>Message me and tell me a little about your business — I&rsquo;ll reply with the package that fits and what I need from you to start.</p>
+
+        <div class="contact-grid">
+          <div>
+            <h3>Joey Capili</h3>
+            <div class="contact-btns">
+              <a class="btn btn-wa" href="https://wa.me/6582234598?text=Hello%20Joey%2C%20I%27m%20interested%20in%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+                WhatsApp Joey
+              </a>
+              <a class="btn btn-viber" href="viber://chat?number=%2B6582234598">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+                Viber Joey
+              </a>
+              <a class="btn btn-outline" href="mailto:joeyfcapili@gmail.com?subject=Website%20for%20my%20business">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                Email Joey
+              </a>
+              <a class="btn btn-outline" href="https://joey-capili-card.vercel.app" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 17c.7-1.6 2-2.4 3.5-2.4s2.8.8 3.5 2.4M15.5 9.5h3M15.5 13h3"/></svg>
+                Joey&rsquo;s digital card
+              </a>
+            </div>
+          </div>
+
+          <div class="ph-box">
+            <h3>Philippines contact</h3>
+            <p><strong style="color:#fbf3dd">John Arpon</strong> · Caloocan, Philippines<br>For local coordination in the Philippines.</p>
+            <div class="contact-btns">
+              <a class="btn btn-wa" href="https://wa.me/639489465504?text=Hello%20John%2C%20I%27m%20interested%20in%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp John · +63 948 946 5504</a>
+              <a class="btn btn-outline" href="mailto:emiljhonarpon@gmail.com?subject=Website%20for%20my%20business">Email John</a>
+              <a class="btn btn-outline" href="https://john-arpon-card.vercel.app" target="_blank" rel="noopener">John&rsquo;s digital card</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Joey Capili</strong> · WhatsApp/Viber <a href="https://wa.me/6582234598" target="_blank" rel="noopener">+65 8223 4598</a> · <a href="mailto:joeyfcapili@gmail.com">joeyfcapili@gmail.com</a></p>
+    <p style="margin-top:4px">Websites &amp; digital business cards for Philippine businesses.</p>
+  </div>
+</footer>
+
+<div class="sticky-bar" aria-label="Quick actions">
+  <a class="btn btn-outline" href="#samples">Live samples</a>
+  <a class="btn btn-wa" href="https://wa.me/6582234598?text=Hello%20Joey%2C%20I%27m%20interested%20in%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp Joey</a>
+</div>
+
+</body>
+</html>
