@@ -15,3 +15,5 @@ Services: digital cards, websites and ordering systems for small businesses in S
 
 Version: services3 (23 Dec 2026), adds pindotdigital.com website button/card/footer/vCard URL with Launching soon note, plus Services button, Core Services (Digital Card, Website, Ordering Tool) and Top 10 Digital Products (Digital Menus, QR Cards, Social Templates, Ebooks, Online Catalogs, Google Reviews, Planners & Trackers, Digital Invitations, Stamp/Loyalty Cards, AI Chatbot/FAQ), WhatsApp Ask-for-quote, no prices. Proposal pages proposal.html, proposal-intro.html and proposal-half.html are preserved.
 Deployed with Vercel from this repository. The card is a single self-contained `index.html`.
+
+Version: samples1 (23 Dec 2026) adds samples.html hub with 13 interactive DEMO prototypes (Digital Card, Website, Ordering Tool + Top 10), hash routes samples.html#/menus etc, linked View sample from each Services card. Sample data only, no payment/real submission.
