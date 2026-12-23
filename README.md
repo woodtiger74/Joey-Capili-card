@@ -1,14 +1,16 @@
-# Joey Capili — Digital Business Card
+# Joey Capili — Sole Proprietor, Pindot Digital
 
-Joey Capili PMP, SCM
-SAP Certified Associate PM · SAP Activate · SAP Certified Specialist SAP S/4HANA Cloud Private
-Strada · Singapore · Mapúa University · Singapore
+Business-first digital card for Joey Capili, Sole Proprietor of Pindot Digital.
+Tagline: Isang pindot, connected ka na.
 
-A link-in-bio / digital business card page with tap-to-connect spheres for WhatsApp, Viber, email, LinkedIn, Instagram, Facebook and TikTok.
+Services: digital cards, websites and ordering systems for small businesses in Singapore and the Philippines.
 
-- WhatsApp / Viber: +65 8223 4598
+- WhatsApp / Viber / PayNow: +65 8223 4598
 - Email: joeyfcapili@gmail.com
 - Instagram: @jeyefsi
 - TikTok: @woodtigersg
+- YouTube: @howtobearichdad
+- LinkedIn: small link only
 
-Deployed with Vercel from this repository. The site is a single self-contained `index.html`.
+Version: soleprop1 (23 Dec 2026). Proposal pages proposal.html, proposal-intro.html and proposal-half.html are preserved.
+Deployed with Vercel from this repository. The card is a single self-contained `index.html`.
