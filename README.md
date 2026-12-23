@@ -17,3 +17,4 @@ Version: services3 (23 Dec 2026), adds pindotdigital.com website button/card/foo
 Deployed with Vercel from this repository. The card is a single self-contained `index.html`.
 
 Version: samples1 (23 Dec 2026) adds samples.html hub with 13 interactive DEMO prototypes (Digital Card, Website, Ordering Tool + Top 10), hash routes samples.html#/menus etc, linked View sample from each Services card. Sample data only, no payment/real submission.
+Samples hub moved to repo woodtiger74/Pindot-Product-Prototype Dev https://pindot-product-prototype-git-dev-woodtiger74.vercel.app/?v=samples1 (Pilot/Live Coming Soon), generic fictional businesses, Option A/B/C choices.
